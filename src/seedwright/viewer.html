@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seedwright: failing runs as timetables</title>
+<meta name="description" content="Recorded failing runs of simulated asyncio programs, drawn as graphic timetables: one column per host, time downwards, every message a line.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23d5e6dc'/%3E%3Cpath d='M4 0v16M12 0v16' stroke='%2317306b'/%3E%3Cpath d='M4 2l8 4-8 4 8 4' fill='none' stroke='%23d3340f' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#d9e8df;--sheet:#edf5ef;--rule:#a5c3b2;--soft:#c4d9cc;--ink:#14285c;--ink2:#40557f;--red:#c22d08;--plum:#7d1f63;--amber:#8a5a00;
+--cond:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Liberation Sans Narrow",sans-serif;--text:"Avenir Next","Segoe UI","Noto Sans",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:16px/1.45 var(--text);overflow-wrap:normal;word-break:normal;
+background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(20,40,92,.05) 27px 28px),var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.page{max-width:1480px;margin:0 auto;padding:0 clamp(12px,2.4vw,32px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px;padding:22px 0 10px;border-bottom:6px double var(--ink)}
+h1{margin:0;font:700 clamp(34px,6vw,62px)/.95 var(--cond);letter-spacing:.01em;text-transform:uppercase}
+header p{margin:0;max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--ink);margin:0 0 14px}
+nav button{font:600 17px/1.2 var(--cond);color:var(--ink);background:none;border:0;border-right:1px solid var(--rule);padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+nav button[aria-selected=true]{background:var(--ink);color:#fff}
+nav small{display:block;font:500 14px/1.2 var(--cond);opacity:.85}
+.about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:start;margin-bottom:12px}
+.about p{margin:0;max-width:78ch}
+.verdict{border-left:6px solid var(--red);padding-left:12px;color:var(--red);font-weight:600}
+code,.mono{font-family:var(--mono);font-size:14px}
+.sheets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 300px;gap:14px;align-items:start}
+.sheets.one{grid-template-columns:minmax(0,1fr) 300px}
+.sheet{background:var(--sheet);border:2px solid var(--ink);min-width:0}
+.sheet.active{box-shadow:0 0 0 3px var(--plum)}
+.sheet h2,.states h2{margin:0;font:700 21px/1.15 var(--cond);text-transform:uppercase;padding:8px 10px 2px}
+.meta{padding:0 10px 8px;font:500 15px/1.3 var(--cond);color:var(--ink2)}
+.heads{display:flex;background:var(--ink);color:#fff;font:600 16px/1 var(--cond)}
+.heads span{flex:1;text-align:center;padding:7px 0;min-width:0;overflow:hidden}
+.heads i{flex:0 0 46px;font-style:normal;font-size:14px;padding:8px 0 0 5px}
+.scroll{height:min(58vh,640px);overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-color:var(--ink2) var(--soft)}
+svg{display:block;width:100%}
+svg text{font:500 13px var(--cond);fill:var(--ink2)}
+.lane{stroke:var(--ink);stroke-width:1.4}.lane.paused{stroke-dasharray:2 5;stroke-width:4;stroke:var(--amber)}
+.grid{stroke:var(--soft)}
+.msg{stroke:var(--ink);stroke-width:1.1;opacity:.72}.msg.udp{stroke-dasharray:7 2}.msg.lost{stroke:var(--red);stroke-dasharray:3 3}
+.msg.hot{stroke:var(--plum);stroke-width:3.2;opacity:1;stroke-dasharray:none}
+.state{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}.op{fill:var(--ink)}
+.fault{fill:var(--red)}svg text.fault{fill:var(--red);font-weight:700;font-size:14px}
+.cut{fill:var(--plum);opacity:.13}
+.cursor{stroke:var(--plum);stroke-width:2}
+.states{border:2px solid var(--ink);background:var(--sheet);min-width:0}
+.states dl{margin:0;padding:0 10px 10px;display:grid;gap:6px}
+.states dt{font:700 17px/1.2 var(--cond);border-top:1px solid var(--rule);padding-top:6px;display:flex;justify-content:space-between;gap:8px}
+.states dt b{font-weight:600;font-size:15px}
+.states dt b.down{color:var(--red)}.states dt b.paused{color:var(--amber)}
+.states dd{margin:0;font:13.5px/1.4 var(--mono)}
+.states .boxed{max-height:min(66vh,724px);overflow:auto}
+.deck{position:sticky;bottom:0;background:var(--paper);border-top:6px double var(--ink);padding:10px 0 12px;margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;z-index:2}
+.deck button,.pick button{font:600 17px/1 var(--cond);min-height:44px;min-width:44px;padding:0 13px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);cursor:pointer}
+.deck button:hover,.pick button:hover,nav button:hover:not([aria-selected=true]){background:var(--soft)}
+.keys{display:flex;gap:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--plum);margin:0}
+.clock{font:700 22px/1 var(--mono);font-variant-numeric:tabular-nums;min-width:8.5ch;text-align:right}
+.now{grid-column:1/-1;min-height:3em;margin:0;font:14px/1.45 var(--mono);overflow-x:auto}
+.pick{display:none;gap:6px;margin-bottom:10px}
+.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+details{margin:6px 10px 10px;font-size:15px}summary{cursor:pointer;font:600 16px var(--cond);min-height:28px}
+details ul{margin:4px 0 0;padding-left:18px;font:13.5px/1.5 var(--mono);columns:2;max-height:150px;overflow:auto}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0;font:500 15px/1.4 var(--cond);color:var(--ink2);padding:0;list-style:none}
+.legend svg{display:inline-block;width:34px;height:14px;vertical-align:-2px;margin-right:6px}
+footer{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px}
+@media(max-height:900px){.now{max-height:2.9em;min-height:2.9em;overflow:auto}.deck{padding:6px 0 8px;margin-top:8px}header h1{font-size:40px}.about{font-size:14.5px;line-height:1.35}.pick{margin-top:4px}}
+@media(max-width:1100px){.about{grid-template-columns:minmax(0,1fr)}.about p{max-width:none}.sheets,.sheets.one{grid-template-columns:minmax(0,1fr) 270px}.pick{display:flex}.sheets .sheet:not(.active){display:none}.sheet.active{box-shadow:none}}
+@media(max-width:700px){.sheets,.sheets.one{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.states .boxed{max-height:none}.scroll{height:52vh}
+.deck{grid-template-columns:minmax(0,1fr) auto}.deck .range{grid-column:1/-1;grid-row:1}nav{flex-wrap:nowrap;overflow-x:auto}nav button{flex:0 0 auto}details ul{columns:1}.now{min-height:4.5em;white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.scroll{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><h1>Seedwright</h1>
+<p>Failing runs of simulated asyncio programs, drawn as graphic timetables. Hosts are columns, virtual time runs down, and every message is a line between two departures.</p></header>
+<nav role="tablist" aria-label="Recorded runs" id="tabs"></nav>
+<main id="main" role="tabpanel" tabindex="-1">
+<div class="about"><div><p id="about"></p><p class="verdict" id="verdict"></p></div><p class="mono" id="target"></p></div>
+<div class="pick" role="group" aria-label="Which run to show" id="pick"></div>
+<div class="sheets" id="sheets"></div>
+<section class="deck" aria-label="Time control">
+<div class="keys"><button id="prev" aria-label="Previous event" title="Previous event (key: k)">Back</button><button id="next" aria-label="Next event" title="Next event (key: j)">Next</button><button id="last" title="Jump to the failure (key: f)">Failure</button></div>
+<div class="range"><input type="range" id="scrub" min="0" value="0" step="1" aria-label="Event at the cursor"></div>
+<output class="clock" id="clock" for="scrub"></output>
+<p class="now" id="now" aria-live="polite"></p>
+</section>
+<ul class="legend" id="legend"></ul>
+</main>
+<footer>Every picture is a trace file: replaying it gives the same bytes. <a href="https://github.com/VideoGameOutlaw/seedwright">Source and method</a>.</footer>
+</div>
+<script>
+"use strict";
+const DATA=/*SEEDWRIGHT-DATA*/null;
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e};
+const ms=t=>(t/1e6).toFixed(3)+" ms";
+const spaced=v=>JSON.stringify(v,null,1).replace(/\s*\n\s*/g," ");
+const GUTTER=46,FAULTS={crash:"power loss",kill:"process killed",restart:"restart",pause:"paused",resume:"resumed"};
+let exhibit=0,side="original",cursor={original:0,minimal:0},views={};
+
+function shown(run){return run.events.filter(e=>e[1]!=="steps"&&e[1]!=="connect")}
+function build(run){
+  const events=shown(run),hosts=[];
+  for(const e of events)if(e[1]==="boot"&&!hosts.includes(e[2]))hosts.push(e[2]);
+  let y=18,last=events.length?events[0][0]:0;const ys=[];
+  for(const e of events){const gap=e[0]-last;y+=gap>0?9+Math.min(34,7*Math.log2(1+gap/1e6)):e[1]==="send"||e[1]==="recv"?3:6;ys.push(y);last=e[0]}
+  return {run,events,hosts,ys,height:y+46};
+}
+function describe(e){
+  const d=e[3],h=e[2];
+  switch(e[1]){
+    case "send":return `${h} sends to ${d.to} (${d.proto}): ${d.text}`;
+    case "recv":return `${h} receives message ${d.id} from ${d.src}`;
+    case "drop":return `message ${d.id} is lost: ${d.why}`;
+    case "state":return `${h} state: ${spaced(d)}`;
+    case "op":return `${d.process} ${d.type} ${d.f} ${spaced(d.value)}`;
+    case "fs":return `${h} disk: ${d.op} ${d.path}`;
+    case "disk":return `${h} after the power loss: ${d.text}`;
+    case "partition":return `network cut between ${d.left.join(", ")} and ${d.right.join(", ")}`;
+    case "heal":return "network healed";
+    case "pause":return `${h} freezes for ${d.ms} ms`;
+    case "failure":return `FAILURE ${d.failure}: ${d.message}`;
+    case "conn-lost":return `${h} loses a connection: ${d.error}`;
+    case "boot":return `${h} starts`;
+    case "exit":return `${h} finishes`;
+    case "exception":return `${h}: ${d.message}`;
+    default:return `${h} ${FAULTS[e[1]]||e[1]}`;
+  }
+}
+function draw(v,width){
+  const {events,hosts,ys,height}=v,col=(width-GUTTER)/hosts.length,x=h=>GUTTER+col*(hosts.indexOf(h)+.5);
+  const svg=el("svg",{viewBox:`0 0 ${width} ${height}`,height,role:"img","aria-label":`Timetable of ${hosts.length} hosts and ${events.length} events`});
+  let lastLabel=-99;
+  events.forEach((e,i)=>{if(ys[i]-lastLabel>42){svg.append(el("line",{class:"grid",x1:GUTTER-6,x2:width,y1:ys[i],y2:ys[i]}),el("text",{x:3,y:ys[i]+4},(e[0]/1e6).toFixed(e[0]<1e8?1:0)));lastLabel=ys[i]}});
+  let cutFrom=null;
+  events.forEach((e,i)=>{if(e[1]==="partition")cutFrom={y:ys[i],h:e[3].left};
+    if(cutFrom&&(e[1]==="heal"||i===events.length-1)){for(const h of cutFrom.h)svg.append(el("rect",{class:"cut",x:x(h)-col/2,width:col,y:cutFrom.y,height:ys[i]-cutFrom.y}));cutFrom=null}});
+  for(const h of hosts){let from=null,cls="lane";const flush=y=>{if(from!=null)svg.append(el("line",{class:cls,x1:x(h),x2:x(h),y1:from,y2:y}))};
+    events.forEach((e,i)=>{if(e[2]!==h)return;const k=e[1];
+      if(k==="boot"){if(from==null)from=ys[i]}
+      else if(k==="crash"||k==="kill"){flush(ys[i]);from=null;cls="lane"}
+      else if(k==="pause"){flush(ys[i]);from=ys[i];cls="lane paused"}
+      else if(k==="resume"){flush(ys[i]);from=ys[i];cls="lane"}});
+    flush(height-30)}
+  const sent=new Map();v.lines=new Map();
+  events.forEach((e,i)=>{if(e[1]==="send")sent.set(e[3].id,i)});
+  events.forEach((e,i)=>{if(e[1]!=="recv"&&e[1]!=="drop")return;const s=sent.get(e[3].id);if(s==null)return;
+    const a=events[s],lost=e[1]==="drop",to=lost?a[3].to:e[2];let x2=x(to);const x1=x(a[2]);if(lost)x2=x1+(x2-x1)*.62;
+    const self=a[2]===to,line=self?el("path",{class:"msg",fill:"none",d:`M${x1} ${ys[s]}q14 ${(ys[i]-ys[s])/2} 0 ${ys[i]-ys[s]}`}):el("line",{class:`msg ${a[3].proto}${lost?" lost":""}`,x1,y1:ys[s],x2,y2:ys[i]});
+    svg.append(line);if(lost)svg.append(el("text",{class:"fault",x:x2-4,y:ys[i]+4},"×"));
+    for(const k of [s,i]){if(!v.lines.has(k))v.lines.set(k,[]);v.lines.get(k).push(line)}});
+  events.forEach((e,i)=>{const k=e[1];if(!hosts.includes(e[2]))return;const cx=x(e[2]),y=ys[i];
+    if(k==="state")svg.append(el("rect",{class:"state",x:cx-4,y:y-4,width:8,height:8}));
+    else if(k==="op")svg.append(el("path",{class:"op",d:e[3].type==="invoke"?`M${cx-6} ${y-5}h12l-6 9z`:`M${cx-6} ${y+5}h12l-6 -9z`}));
+    else if(k==="crash"||k==="kill"){svg.append(el("rect",{class:"fault",x:cx-col*.36,y:y-3,width:col*.72,height:6}))}
+    else if(k==="restart")svg.append(el("circle",{class:"fault",cx,cy:y,r:5}));
+  });
+  events.forEach((e,i)=>{if(e[1]!=="failure")return;svg.append(el("rect",{class:"fault",x:GUTTER,y:ys[i]+4,width:width-GUTTER,height:4}),el("text",{class:"fault",x:GUTTER+6,y:ys[i]+24},"fails here: "+e[3].failure))});
+  v.cursorLine=el("line",{class:"cursor",x1:0,x2:width,y1:0,y2:0});svg.append(v.cursorLine);
+  svg.addEventListener("click",ev=>{const r=svg.getBoundingClientRect(),y=(ev.clientY-r.top)*height/r.height;let b=0;ys.forEach((q,i)=>{if(Math.abs(q-y)<Math.abs(ys[b]-y))b=i});side=v.side;cursor[side]=b;update(false)});
+  return svg;
+}
+function sheet(name,label,run){
+  const box=document.createElement("section");box.className="sheet";box.dataset.side=name;box.setAttribute("aria-label",label);
+  const v=build(run);v.side=name;views[name]=v;v.box=box;
+  const h=document.createElement("h2");h.textContent=label;
+  const m=document.createElement("div");m.className="meta";m.textContent=`${run.count} decisions, ${run.steps} steps, ${v.events.length} events`;
+  const heads=document.createElement("div");heads.className="heads";heads.innerHTML="<i>ms</i>";
+  for(const n of v.hosts){const s=document.createElement("span");s.textContent=n;heads.append(s)}
+  v.scroll=document.createElement("div");v.scroll.className="scroll";v.scroll.tabIndex=0;v.scroll.setAttribute("role","group");v.scroll.setAttribute("aria-label",label+", scrollable timetable");
+  box.append(h,m,heads,v.scroll);
+  const items=Object.entries(run.decisions).flatMap(([s,ps])=>ps.map(([k,x])=>`${s} #${k} = ${x}`));
+  if(items.length<=60){const d=document.createElement("details"),u=document.createElement("ul");d.innerHTML="<summary>Its decisions</summary>";for(const t of items){const li=document.createElement("li");li.textContent=t;u.append(li)}d.append(u);box.append(d)}
+  return box;
+}
+function render(){
+  for(const v of Object.values(views)){const w=v.scroll.clientWidth;if(w&&w!==v.width){v.width=w;v.scroll.replaceChildren(draw(v,w))}}
+}
+function states(v,at){
+  const out=new Map(v.hosts.map(h=>[h,{up:"not started",vars:{}}]));
+  for(let i=0;i<=at;i++){const e=v.events[i],s=out.get(e[2]);if(!s)continue;
+    switch(e[1]){case "boot":s.up="up";s.vars={};break;case "crash":s.up="down";s.vars={};break;case "kill":s.up="down";s.vars={};break;
+      case "pause":s.up="paused";break;case "resume":s.up="up";break;case "exit":s.up="finished";break;
+      case "state":Object.assign(s.vars,e[3]);break;case "op":s.vars["last op"]=`${e[3].type} ${e[3].f} ${spaced(e[3].value)}`;break}}
+  return out;
+}
+function update(scroll=true){
+  if(!views[side])side="original";
+  const v=views[side],at=Math.min(cursor[side],v.events.length-1),e=v.events[at];cursor[side]=at;
+  for(const q of Object.values(views)){q.box.classList.toggle("active",q.side===side);if(q.hot)q.hot.forEach(l=>l.classList.remove("hot"));q.hot=null}
+  render();
+  for(const q of Object.values(views)){if(!q.cursorLine)continue;const y=q.ys[Math.min(cursor[q.side],q.ys.length-1)];q.cursorLine.setAttribute("y1",y);q.cursorLine.setAttribute("y2",y)}
+  v.hot=v.lines&&v.lines.get(at);if(v.hot)v.hot.forEach(l=>l.classList.add("hot"));
+  if(scroll){const y=v.ys[at];if(y<v.scroll.scrollTop+40||y>v.scroll.scrollTop+v.scroll.clientHeight-40)v.scroll.scrollTop=y-v.scroll.clientHeight/2}
+  const s=$("scrub");s.max=v.events.length-1;s.value=at;s.setAttribute("aria-valuetext",`${ms(e[0])}, ${describe(e)}`);
+  $("clock").textContent=ms(e[0]);$("now").textContent=`Event ${at+1} of ${v.events.length}. ${describe(e)}`;
+  const dl=$("dl");dl.replaceChildren();
+  for(const [h,st] of states(v,at)){const dt=document.createElement("dt"),b=document.createElement("b"),dd=document.createElement("dd");
+    dt.append(h+" ");b.textContent=st.up;b.className=st.up;dt.append(b);
+    const parts=Object.entries(st.vars).map(([k,x])=>`${k}: ${typeof x==="string"?x:spaced(x)}`);
+    for(const p of parts){const line=document.createElement("div");line.textContent=p;dd.append(line)}
+    dl.append(dt,dd)}
+  for(const b of $("pick").children)b.setAttribute("aria-pressed",String(b.dataset.side===side));
+}
+function open(i){
+  exhibit=i;views={};const x=DATA[i];
+  [...$("tabs").children].forEach((b,k)=>{b.setAttribute("aria-selected",String(k===i));b.tabIndex=k===i?0:-1});
+  $("about").textContent=x.about;
+  const f=x.original.failure;$("verdict").textContent=f?`${f.kind}: ${f.message}`:"";$("verdict").hidden=!f;
+  $("target").textContent=`${x.target} ${Object.entries(x.params).map(([k,v])=>`${k}=${v}`).join(" ")} seed ${x.original.seed}`;
+  const box=$("sheets");box.replaceChildren(sheet("original","As found",x.original));
+  if(x.minimal)box.append(sheet("minimal","Minimal",x.minimal));
+  box.classList.toggle("one",!x.minimal);
+  const st=document.createElement("section");st.className="states";st.setAttribute("aria-label","State of each host at the cursor");
+  st.innerHTML='<h2>State at the cursor</h2><div class="boxed" tabindex="0" role="group" aria-label="Host states"><dl id="dl"></dl></div>';box.append(st);
+  const pick=$("pick");pick.replaceChildren();
+  if(x.minimal)for(const [k,t] of [["original","As found"],["minimal","Minimal"]]){const b=document.createElement("button");b.dataset.side=k;b.textContent=t;b.onclick=()=>{side=k;update()};pick.append(b)}
+  side=x.minimal?"minimal":"original";
+  for(const k of Object.keys(views))cursor[k]=Math.max(0,views[k].events.findIndex(e=>e[1]==="failure"));
+  update();
+  for(const q of Object.values(views))q.scroll.scrollTop=q.ys[cursor[q.side]]-q.scroll.clientHeight/2;
+}
+const move=d=>{cursor[side]=Math.max(0,Math.min(views[side].events.length-1,cursor[side]+d));update()};
+const toFailure=()=>{const i=views[side].events.findIndex(e=>e[1]==="failure");if(i>=0){cursor[side]=i;update()}};
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("last").onclick=toFailure;
+$("scrub").oninput=e=>{cursor[side]=+e.target.value;update()};
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="j")move(1);else if(e.key==="k")move(-1);else if(e.key==="f")toFailure()});
+$("tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const n=(exhibit+d+DATA.length)%DATA.length;open(n);$("tabs").children[n].focus();e.preventDefault()});
+new ResizeObserver(()=>update(false)).observe($("main"));
+const LEGEND=[['<path d="M1 12L33 2" class="msg"/>',"TCP segment"],['<path d="M1 12L33 2" class="msg udp"/>',"UDP datagram"],['<path d="M1 12L33 2" class="msg lost"/>',"lost"],['<rect x="13" y="3" width="8" height="8" class="state"/>',"state change"],['<path d="M11 2h12l-6 9z" class="op"/>',"operation starts"],['<path d="M11 12h12l-6 -9z" class="op"/>',"operation ends"],['<rect x="4" y="4" width="26" height="6" class="fault"/>',"crash or kill"],['<circle cx="17" cy="7" r="5" class="fault"/>',"restart"],['<path d="M17 0v14" class="lane paused"/>',"paused"],['<rect x="4" y="0" width="26" height="14" class="cut"/>',"cut off"]];
+for(const [g,t] of LEGEND){const li=document.createElement("li");li.innerHTML=`<svg viewBox="0 0 34 14" aria-hidden="true">${g}</svg>`;li.append(t);$("legend").append(li)}
+DATA.forEach((x,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.innerHTML="";b.append(x.title);const s=document.createElement("small");s.textContent=x.minimal?`${x.original.count} to ${x.minimal.count} decisions`:`${x.original.count} decisions`;b.append(s);b.onclick=()=>open(i);$("tabs").append(b)});
+open(0);
+</script>
+</body>
+</html>

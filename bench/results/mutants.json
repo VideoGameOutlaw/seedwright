@@ -1,0 +1,332 @@
+[
+ {
+  "file": "loop.py",
+  "what": "ready strands offered newest first",
+  "result": "killed",
+  "seconds": 3.0
+ },
+ {
+  "file": "loop.py",
+  "what": "timers fire late",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "loop.py",
+  "what": "cancelled callbacks run",
+  "result": "killed",
+  "seconds": 1.8
+ },
+ {
+  "file": "loop.py",
+  "what": "strands lose FIFO order",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "loop.py",
+  "what": "crashed hosts keep running",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "loop.py",
+  "what": "paused hosts run",
+  "result": "killed",
+  "seconds": 39.9
+ },
+ {
+  "file": "loop.py",
+  "what": "futures hash by address",
+  "result": "killed",
+  "seconds": 1.3
+ },
+ {
+  "file": "loop.py",
+  "what": "strand names depend on the schedule",
+  "result": "killed",
+  "seconds": 37.1
+ },
+ {
+  "file": "dpor.py",
+  "what": "read-write conflicts missed",
+  "result": "killed",
+  "seconds": 2.1
+ },
+ {
+  "file": "dpor.py",
+  "what": "sleep sets never wake",
+  "result": "killed",
+  "seconds": 2.1
+ },
+ {
+  "file": "dpor.py",
+  "what": "races never reversed",
+  "result": "killed",
+  "seconds": 2.1
+ },
+ {
+  "file": "dpor.py",
+  "what": "only one reversal per state",
+  "result": "killed",
+  "seconds": 18.1
+ },
+ {
+  "file": "dpor.py",
+  "what": "creation edges ignored",
+  "result": "killed",
+  "seconds": 1.9
+ },
+ {
+  "file": "dpor.py",
+  "what": "early termination hides alternatives",
+  "result": "killed",
+  "seconds": 1.9
+ },
+ {
+  "file": "shared.py",
+  "what": "resumed lock waiters are not tracked",
+  "result": "killed",
+  "seconds": 1.4
+ },
+ {
+  "file": "shared.py",
+  "what": "cell reads are not tracked",
+  "result": "killed",
+  "seconds": 2.2
+ },
+ {
+  "file": "net.py",
+  "what": "TCP segments overtake",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "net.py",
+  "what": "partitions do not hold TCP back",
+  "result": "killed",
+  "seconds": 1.6
+ },
+ {
+  "file": "net.py",
+  "what": "partitions pass UDP",
+  "result": "killed",
+  "seconds": 1.3
+ },
+ {
+  "file": "net.py",
+  "what": "killed processes send no reset",
+  "result": "killed",
+  "seconds": 1.8
+ },
+ {
+  "file": "net.py",
+  "what": "partitions are always one-way",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "net.py",
+  "what": "no backpressure",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "net.py",
+  "what": "no duplication",
+  "result": "killed",
+  "seconds": 1.3
+ },
+ {
+  "file": "fs.py",
+  "what": "writes are durable without fsync",
+  "result": "killed",
+  "seconds": 2.3
+ },
+ {
+  "file": "fs.py",
+  "what": "fsync keeps nothing",
+  "result": "killed",
+  "seconds": 2.0
+ },
+ {
+  "file": "fs.py",
+  "what": "directory fsync does nothing",
+  "result": "killed",
+  "seconds": 2.1
+ },
+ {
+  "file": "fs.py",
+  "what": "no torn writes",
+  "result": "killed",
+  "seconds": 2.4
+ },
+ {
+  "file": "fs.py",
+  "what": "rename leaves the old name",
+  "result": "killed",
+  "seconds": 3.3
+ },
+ {
+  "file": "fs.py",
+  "what": "ordered metadata is never lost",
+  "result": "killed",
+  "seconds": 3.6
+ },
+ {
+  "file": "guard.py",
+  "what": "aliased time functions pass",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "guard.py",
+  "what": "aliased random functions pass",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "guard.py",
+  "what": "violations can be swallowed",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "guard.py",
+  "what": "patches stay installed",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "linear.py",
+  "what": "memo forgets which operations were linearised",
+  "result": "killed",
+  "seconds": 1.3
+ },
+ {
+  "file": "linear.py",
+  "what": "memo forgets the state",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "linear.py",
+  "what": "search skips earlier candidates",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "linear.py",
+  "what": "pending operations must return",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "txn.py",
+  "what": "wr edges ignored in G-single",
+  "result": "killed",
+  "seconds": 1.8
+ },
+ {
+  "file": "txn.py",
+  "what": "no anti-dependencies",
+  "result": "killed",
+  "seconds": 1.8
+ },
+ {
+  "file": "txn.py",
+  "what": "intermediate reads missed",
+  "result": "killed",
+  "seconds": 2.7
+ },
+ {
+  "file": "txn.py",
+  "what": "version order used for one key only",
+  "result": "killed",
+  "seconds": 1.8
+ },
+ {
+  "file": "txn.py",
+  "what": "Tarjan does not propagate lowlinks",
+  "result": "killed",
+  "seconds": 1.8
+ },
+ {
+  "file": "ltl.py",
+  "what": "open lower bound",
+  "result": "killed",
+  "seconds": 3.4
+ },
+ {
+  "file": "ltl.py",
+  "what": "until needs its left side at the end",
+  "result": "killed",
+  "seconds": 3.5
+ },
+ {
+  "file": "ltl.py",
+  "what": "since needs its left side at the start",
+  "result": "killed",
+  "seconds": 3.6
+ },
+ {
+  "file": "ltl.py",
+  "what": "strong next is weak",
+  "result": "killed",
+  "seconds": 3.5
+ },
+ {
+  "file": "shrink.py",
+  "what": "shrinking changes the failure",
+  "result": "killed",
+  "seconds": 1.4
+ },
+ {
+  "file": "shrink.py",
+  "what": "delta debugging stops early",
+  "result": "killed",
+  "seconds": 32.9
+ },
+ {
+  "file": "strategy.py",
+  "what": "replay wraps out-of-range values",
+  "result": "killed",
+  "seconds": 37.5
+ },
+ {
+  "file": "strategy.py",
+  "what": "PCT change points do nothing",
+  "result": "killed",
+  "seconds": 1.8
+ },
+ {
+  "file": "strategy.py",
+  "what": "fault bias inverted",
+  "result": "killed",
+  "seconds": 1.3
+ },
+ {
+  "file": "rng.py",
+  "what": "wrong generator constant",
+  "result": "killed",
+  "seconds": 1.2
+ },
+ {
+  "file": "sim.py",
+  "what": "power loss spares the disk",
+  "result": "killed",
+  "seconds": 2.2
+ },
+ {
+  "file": "sim.py",
+  "what": "coroutines leak",
+  "result": "killed",
+  "seconds": 15.0
+ },
+ {
+  "file": "explore.py",
+  "what": "coverage learns nothing",
+  "result": "killed",
+  "seconds": 35.2
+ }
+]

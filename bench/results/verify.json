@@ -1,0 +1,81 @@
+{
+ "dpor": {
+  "brute_force_executions": 33195,
+  "disagreements": 0,
+  "dpor_executions": 1053,
+  "final_states": 279,
+  "programs": 153,
+  "python": "3.14.3",
+  "seconds": 149.1,
+  "too_large_for_brute_force": 97,
+  "without_sleep_sets": 2353
+ },
+ "hashes": {
+  "cases": [
+   "walkv",
+   "lockd",
+   "taskq",
+   "replog"
+  ],
+  "differences": 0,
+  "in_process_repeats": 180,
+  "processes": 5,
+  "python": "3.14.3",
+  "runs_per_process": 240,
+  "seconds": 54.9
+ },
+ "linear": {
+  "disagreements": 0,
+  "histories": 300000,
+  "linearizable": 248353,
+  "not linearizable": 51647,
+  "python": "3.14.3",
+  "seconds": 42.2
+ },
+ "loop": {
+  "disagreements": 0,
+  "log_entries_compared": 222714,
+  "programs": 10000,
+  "python": "3.14.3",
+  "seconds": 36.4
+ },
+ "ltl": {
+  "disagreements": 0,
+  "formulas": 100000,
+  "positions": 451054,
+  "python": "3.14.3",
+  "seconds": 12.7,
+  "true": 236124
+ },
+ "txn_known": {
+  "anomalies_seen": {
+   "G-single": 6203,
+   "G0": 542,
+   "G1b": 3678,
+   "G1c": 1238,
+   "G2": 922,
+   "none": 20554
+  },
+  "disagreements": 0,
+  "histories": 30000,
+  "python": "3.14.3",
+  "seconds": 31.0,
+  "with_reads_outside_the_version_order": 2271
+ },
+ "txn_register": {
+  "false_alarms": 0,
+  "histories": 60000,
+  "non_serializable": 32217,
+  "python": "3.14.3",
+  "reported": 28645,
+  "seconds": 4.9
+ },
+ "txn_unknown": {
+  "false_alarms": 0,
+  "histories": 60000,
+  "non_serializable": 17018,
+  "python": "3.14.3",
+  "reported": 17018,
+  "seconds": 12.5
+ }
+}

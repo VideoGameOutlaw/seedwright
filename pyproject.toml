@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seedwright"
+version = "0.1.0"
+description = "Deterministic simulation testing and model checking for asyncio programs"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "VideoGameOutlaw" }]
+dependencies = []
+
+[project.scripts]
+seedwright = "seedwright.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.13"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+strict = true
+# These two depend on the version of mypy and typeshed, so they would fail at random.
+warn_unused_ignores = false
+warn_return_any = false
+python_version = "3.12"
+files = ["src/seedwright"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["error", "ignore:unclosed <StreamWriter:ResourceWarning"]
+
+[tool.setuptools.package-data]
+seedwright = ["viewer.html", "py.typed"]

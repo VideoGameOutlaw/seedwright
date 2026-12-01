@@ -1,0 +1,726 @@
+{
+ "python": "3.14.3",
+ "machine": "x86_64",
+ "rows": [
+  {
+   "case": "taskq",
+   "bug": "claim-race",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 6,
+   "runs_per_second": 91.6
+  },
+  {
+   "case": "taskq",
+   "bug": "claim-race",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 3,
+   "median": null,
+   "runs_per_second": 95.3
+  },
+  {
+   "case": "taskq",
+   "bug": "claim-race",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 5,
+   "runs_per_second": 87.6
+  },
+  {
+   "case": "taskq",
+   "bug": "claim-race",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 21,
+   "runs_per_second": 71.6
+  },
+  {
+   "case": "taskq",
+   "bug": "stale-ack",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 96.7
+  },
+  {
+   "case": "taskq",
+   "bug": "stale-ack",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 96.4
+  },
+  {
+   "case": "taskq",
+   "bug": "stale-ack",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 3,
+   "runs_per_second": 87.9
+  },
+  {
+   "case": "taskq",
+   "bug": "stale-ack",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 21,
+   "runs_per_second": 74.5
+  },
+  {
+   "case": "taskq",
+   "bug": "lost-wakeup",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 24,
+   "runs_per_second": 91.1
+  },
+  {
+   "case": "taskq",
+   "bug": "lost-wakeup",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 24,
+   "runs_per_second": 90.8
+  },
+  {
+   "case": "taskq",
+   "bug": "lost-wakeup",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 14,
+   "runs_per_second": 86.0
+  },
+  {
+   "case": "taskq",
+   "bug": "lost-wakeup",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 61,
+   "runs_per_second": 68.7
+  },
+  {
+   "case": "taskq",
+   "bug": "if-not-while",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 2,
+   "runs_per_second": 130.1
+  },
+  {
+   "case": "taskq",
+   "bug": "if-not-while",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 2,
+   "runs_per_second": 126.6
+  },
+  {
+   "case": "taskq",
+   "bug": "if-not-while",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 5,
+   "runs_per_second": 105.6
+  },
+  {
+   "case": "taskq",
+   "bug": "if-not-while",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 21,
+   "runs_per_second": 75.2
+  },
+  {
+   "case": "walkv",
+   "bug": "ack-before-fsync",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 3,
+   "runs_per_second": 46.6
+  },
+  {
+   "case": "walkv",
+   "bug": "ack-before-fsync",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 3,
+   "runs_per_second": 46.3
+  },
+  {
+   "case": "walkv",
+   "bug": "ack-before-fsync",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 3,
+   "runs_per_second": 42.6
+  },
+  {
+   "case": "walkv",
+   "bug": "ack-before-fsync",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 1,
+   "runs_per_second": 34.7
+  },
+  {
+   "case": "walkv",
+   "bug": "early-apply",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 43.8
+  },
+  {
+   "case": "walkv",
+   "bug": "early-apply",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 44.9
+  },
+  {
+   "case": "walkv",
+   "bug": "early-apply",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 86,
+   "runs_per_second": 38.4
+  },
+  {
+   "case": "walkv",
+   "bug": "early-apply",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 4,
+   "median": 161,
+   "runs_per_second": 31.9
+  },
+  {
+   "case": "walkv",
+   "bug": "keep-torn-tail",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 6,
+   "median": 113,
+   "runs_per_second": 46.0
+  },
+  {
+   "case": "walkv",
+   "bug": "keep-torn-tail",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 6,
+   "median": 113,
+   "runs_per_second": 46.4
+  },
+  {
+   "case": "walkv",
+   "bug": "keep-torn-tail",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 3,
+   "median": null,
+   "runs_per_second": 42.1
+  },
+  {
+   "case": "walkv",
+   "bug": "keep-torn-tail",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 0,
+   "median": null,
+   "runs_per_second": 34.1
+  },
+  {
+   "case": "walkv",
+   "bug": "snapshot-no-fsync",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 3,
+   "runs_per_second": 46.4
+  },
+  {
+   "case": "walkv",
+   "bug": "snapshot-no-fsync",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 3,
+   "runs_per_second": 46.7
+  },
+  {
+   "case": "walkv",
+   "bug": "snapshot-no-fsync",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 7,
+   "runs_per_second": 41.8
+  },
+  {
+   "case": "walkv",
+   "bug": "snapshot-no-fsync",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 51,
+   "runs_per_second": 34.1
+  },
+  {
+   "case": "walkv",
+   "bug": "no-dir-fsync",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 48,
+   "runs_per_second": 46.2
+  },
+  {
+   "case": "walkv",
+   "bug": "no-dir-fsync",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 48,
+   "runs_per_second": 46.2
+  },
+  {
+   "case": "walkv",
+   "bug": "no-dir-fsync",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 6,
+   "median": 47,
+   "runs_per_second": 41.9
+  },
+  {
+   "case": "walkv",
+   "bug": "no-dir-fsync",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 2,
+   "median": null,
+   "runs_per_second": 34.0
+  },
+  {
+   "case": "lockd",
+   "bug": "no-fencing",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 27,
+   "runs_per_second": 25.1
+  },
+  {
+   "case": "lockd",
+   "bug": "no-fencing",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 27,
+   "runs_per_second": 24.8
+  },
+  {
+   "case": "lockd",
+   "bug": "no-fencing",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 26,
+   "runs_per_second": 23.0
+  },
+  {
+   "case": "lockd",
+   "bug": "no-fencing",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 3,
+   "median": null,
+   "runs_per_second": 17.7
+  },
+  {
+   "case": "lockd",
+   "bug": "token-not-persisted",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 2,
+   "runs_per_second": 25.5
+  },
+  {
+   "case": "lockd",
+   "bug": "token-not-persisted",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 2,
+   "runs_per_second": 25.0
+  },
+  {
+   "case": "lockd",
+   "bug": "token-not-persisted",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 2,
+   "runs_per_second": 22.3
+  },
+  {
+   "case": "lockd",
+   "bug": "token-not-persisted",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 11,
+   "runs_per_second": 17.5
+  },
+  {
+   "case": "lockd",
+   "bug": "release-any",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 24.3
+  },
+  {
+   "case": "lockd",
+   "bug": "release-any",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 24.2
+  },
+  {
+   "case": "lockd",
+   "bug": "release-any",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 21,
+   "runs_per_second": 21.8
+  },
+  {
+   "case": "lockd",
+   "bug": "release-any",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 61,
+   "runs_per_second": 17.8
+  },
+  {
+   "case": "lockd",
+   "bug": "ttl-from-reply",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 8,
+   "runs_per_second": 24.4
+  },
+  {
+   "case": "lockd",
+   "bug": "ttl-from-reply",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 8,
+   "runs_per_second": 24.5
+  },
+  {
+   "case": "lockd",
+   "bug": "ttl-from-reply",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 17,
+   "runs_per_second": 22.5
+  },
+  {
+   "case": "lockd",
+   "bug": "ttl-from-reply",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 182,
+   "runs_per_second": 17.3
+  },
+  {
+   "case": "replog",
+   "bug": "vote-not-persisted",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 0,
+   "median": null,
+   "runs_per_second": 22.3
+  },
+  {
+   "case": "replog",
+   "bug": "vote-not-persisted",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 0,
+   "median": null,
+   "runs_per_second": 22.1
+  },
+  {
+   "case": "replog",
+   "bug": "vote-not-persisted",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 1,
+   "median": null,
+   "runs_per_second": 20.3
+  },
+  {
+   "case": "replog",
+   "bug": "vote-not-persisted",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 0,
+   "median": null,
+   "runs_per_second": 16.9
+  },
+  {
+   "case": "replog",
+   "bug": "commit-no-quorum",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 80,
+   "runs_per_second": 23.7
+  },
+  {
+   "case": "replog",
+   "bug": "commit-no-quorum",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 80,
+   "runs_per_second": 23.5
+  },
+  {
+   "case": "replog",
+   "bug": "commit-no-quorum",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 71,
+   "runs_per_second": 21.0
+  },
+  {
+   "case": "replog",
+   "bug": "commit-no-quorum",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 2,
+   "median": null,
+   "runs_per_second": 18.4
+  },
+  {
+   "case": "replog",
+   "bug": "append-not-persisted",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 7,
+   "runs_per_second": 24.4
+  },
+  {
+   "case": "replog",
+   "bug": "append-not-persisted",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 7,
+   "runs_per_second": 24.2
+  },
+  {
+   "case": "replog",
+   "bug": "append-not-persisted",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 65,
+   "runs_per_second": 22.1
+  },
+  {
+   "case": "replog",
+   "bug": "append-not-persisted",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 3,
+   "median": null,
+   "runs_per_second": 18.9
+  },
+  {
+   "case": "replog",
+   "bug": "vote-any-log",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 22.3
+  },
+  {
+   "case": "replog",
+   "bug": "vote-any-log",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 4,
+   "runs_per_second": 22.4
+  },
+  {
+   "case": "replog",
+   "bug": "vote-any-log",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 17,
+   "runs_per_second": 20.4
+  },
+  {
+   "case": "replog",
+   "bug": "vote-any-log",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 51,
+   "runs_per_second": 17.6
+  },
+  {
+   "case": "replog",
+   "bug": "stale-read",
+   "strategy": "random",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 56,
+   "runs_per_second": 25.3
+  },
+  {
+   "case": "replog",
+   "bug": "stale-read",
+   "strategy": "pct",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 56,
+   "runs_per_second": 25.0
+  },
+  {
+   "case": "replog",
+   "bug": "stale-read",
+   "strategy": "coverage",
+   "trials": 7,
+   "budget": 300,
+   "found": 7,
+   "median": 130,
+   "runs_per_second": 22.9
+  },
+  {
+   "case": "replog",
+   "bug": "stale-read",
+   "strategy": "dpor",
+   "trials": 7,
+   "budget": 300,
+   "found": 3,
+   "median": null,
+   "runs_per_second": 19.4
+  }
+ ]
+}
