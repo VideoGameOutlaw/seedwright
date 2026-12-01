@@ -61,7 +61,8 @@ class Target:
                 raise SeedwrightError(f"cannot import {where}")
             module = importlib.util.module_from_spec(loaded)
             sys.modules[path.stem] = module
-            loaded.loader.exec_module(module)
+            # Not exec_module: its bytecode cache trusts size and time, and a quick edit can keep both.
+            exec(compile(path.read_bytes(), str(path), "exec", dont_inherit=True), module.__dict__)
         else:
             try:
                 module = importlib.import_module(where)
